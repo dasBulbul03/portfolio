@@ -3,2440 +3,411 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bulbul Das | Cloud & DevOps Engineer</title>
-  <meta name="description" content="Portfolio of Bulbul Das — Cloud & DevOps Engineer specializing in AWS, Terraform, Docker, CI/CD, Kubernetes, and Agentic AI." />
-  <meta name="keywords" content="Bulbul Das, Cloud Engineer, DevOps, AWS, Terraform, Docker, Kubernetes, CI/CD, Java, Spring Boot, Kolkata" />
+  <title>Bulbul Das | Junior DevOps & AWS Cloud Engineer</title>
+  <meta name="description" content="Portfolio of Bulbul Das — Junior DevOps & AWS Cloud Engineer specializing in Terraform IaC, AWS ECS/EC2, Docker, GitHub Actions CI/CD, DevSecOps, and Prometheus/Grafana/Loki observability." />
   <meta name="author" content="Bulbul Das" />
-
-  <!-- Open Graph / Meta -->
-  <meta property="og:title" content="Bulbul Das | Cloud & DevOps Engineer" />
-  <meta property="og:description" content="Hands-on Cloud & DevOps Engineer building containerized, automated, and scalable architectures on AWS." />
+  <meta property="og:title" content="Bulbul Das | Junior DevOps & AWS Cloud Engineer" />
+  <meta property="og:description" content="Multi-Cloud Disaster Recovery, AWS ECS Fargate, Terraform IaC, GitHub OIDC CI/CD, and Observability." />
   <meta property="og:type" content="website" />
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <!-- Devicon CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
-    /* ==========================================================================
-       CSS RESET & DESIGN TOKENS
-       ========================================================================== */
     :root {
-      --bg-darker: #06080e;
-      --bg-dark: #0b0f19;
-      --bg-card: rgba(17, 24, 39, 0.7);
-      --bg-card-hover: rgba(26, 36, 56, 0.85);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-glow: rgba(0, 212, 255, 0.35);
-      
-      --accent-cyan: #00d4ff;
-      --accent-blue: #3b82f6;
-      --accent-teal: #10b981;
-      --accent-purple: #8b5cf6;
-      --accent-gradient: linear-gradient(135deg, #00d4ff 0%, #3b82f6 50%, #8b5cf6 100%);
-      --accent-glow: 0 0 25px rgba(0, 212, 255, 0.25);
-      
-      --text-primary: #f3f4f6;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
-      
+      --bg: #070b14;
+      --bg-elev: #0e1628;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.45);
+      --cyan: #38bdf8;
+      --blue: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: 'Space Grotesk', sans-serif;
       --font-mono: 'Fira Code', monospace;
-
-      --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      color-scheme: dark;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
     body {
-      background-color: var(--bg-darker);
-      color: var(--text-primary);
+      background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.08), transparent 40%),
+                  radial-gradient(circle at 88% 30%, rgba(59,130,246,0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.6;
-      overflow-x: hidden;
-      position: relative;
-      background-image: 
-        radial-gradient(circle at 15% 20%, rgba(0, 212, 255, 0.04) 0%, transparent 40%),
-        radial-gradient(circle at 85% 60%, rgba(139, 92, 246, 0.04) 0%, transparent 45%);
-      background-attachment: fixed;
     }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.85);
+      border-bottom: 1px solid var(--border);
     }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-darker);
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 1rem;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #1f293d;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-cyan);
-    }
-
-    /* Container Utility */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* ==========================================================================
-       NAVBAR
-       ========================================================================== */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      z-index: 1000;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 15, 25, 0.75);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: var(--transition-smooth);
-    }
-
-    .navbar.scrolled {
-      height: 64px;
-      background: rgba(8, 12, 20, 0.92);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .nav-container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-
-    .logo-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(59, 130, 246, 0.2));
-      border: 1px solid var(--accent-cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--accent-cyan);
-      box-shadow: var(--accent-glow);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      list-style: none;
-      gap: 1.75rem;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: var(--transition-smooth);
-      position: relative;
-      padding: 0.25rem 0;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--accent-cyan);
-    }
-
-    .nav-link.active::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--accent-gradient);
-      border-radius: 2px;
-    }
-
-    .nav-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1.1rem;
-      background: rgba(0, 212, 255, 0.1);
-      border: 1px solid var(--accent-cyan);
-      color: var(--accent-cyan);
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: var(--transition-smooth);
-    }
-
-    .nav-cta-btn:hover {
-      background: var(--accent-cyan);
-      color: var(--bg-darker);
-      box-shadow: var(--accent-glow);
-    }
-
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--text-primary);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    /* ==========================================================================
-       HERO SECTION
-       ========================================================================== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 100px;
-      padding-bottom: 60px;
-      position: relative;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.9rem;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 50px;
-      font-size: 0.8rem;
-      color: var(--accent-teal);
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--accent-teal);
-      border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: 3.5rem;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -1.5px;
+    .brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--text); }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 1.35rem; list-style: none; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 4.5rem 0 3rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 2rem; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(16,185,129,0.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3);
       margin-bottom: 1rem;
     }
-
-    .gradient-text {
-      background: var(--accent-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .typing-container {
-      font-family: var(--font-mono);
-      font-size: 1.35rem;
-      color: var(--accent-cyan);
-      min-height: 2rem;
-      display: flex;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .typing-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.2rem;
-      background-color: var(--accent-cyan);
-      margin-left: 4px;
-      animation: blink 0.9s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .hero-description {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 2rem;
-      max-width: 580px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
+    h1 { font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: 0.9rem; }
+    .gradient { background: linear-gradient(135deg, #38bdf8, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { color: var(--muted); font-size: 1.04rem; max-width: 600px; margin-bottom: 1.5rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: 9px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: var(--transition-smooth);
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #00d4ff, #2563eb);
-      color: #050811;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-weight: 700;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0, 212, 255, 0.35);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      transform: translateY(-2px);
-    }
-
-    .hero-socials {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .hero-social-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 1.1rem;
-      text-decoration: none;
-      transition: var(--transition-smooth);
-    }
-
-    .hero-social-link:hover {
-      color: var(--accent-cyan);
-      border-color: var(--accent-cyan);
-      background: rgba(0, 212, 255, 0.08);
-      transform: translateY(-3px);
-    }
-
-    /* Hero Interactive Terminal Widget */
-    .terminal-window {
-      background: #0d121f;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 212, 255, 0.12);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      position: relative;
-    }
-
-    .terminal-header {
-      background: #151b2c;
-      padding: 0.75rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .terminal-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-    .dot-red { background: #ff5f56; }
-    .dot-yellow { background: #ffbd2e; }
-    .dot-green { background: #27c93f; }
-
-    .terminal-title {
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-
-    .terminal-body {
-      padding: 1.25rem;
-      color: #d1d5db;
-      line-height: 1.7;
-      overflow-x: auto;
-    }
-
-    .t-prompt {
-      color: #10b981;
-      font-weight: 600;
-    }
-    .t-path {
-      color: #3b82f6;
-    }
-    .t-cmd {
-      color: #f3f4f6;
-      font-weight: 600;
-    }
-    .t-output {
-      color: #9ca3af;
-      margin: 0.35rem 0 0.85rem 0;
-    }
-    .t-success {
-      color: #10b981;
-    }
-    .t-accent {
-      color: var(--accent-cyan);
-    }
-    .t-badge {
-      display: inline-block;
-      padding: 2px 6px;
-      background: rgba(0, 212, 255, 0.15);
-      border-radius: 4px;
-      color: var(--accent-cyan);
-      font-size: 0.75rem;
-    }
-
-    /* ==========================================================================
-       SECTION COMMON STYLES
-       ========================================================================== */
-    section {
-      padding: 90px 0;
-      position: relative;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-tag {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-cyan);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 2.4rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-subtitle {
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    /* ==========================================================================
-       ABOUT SECTION
-       ========================================================================== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 3.5rem;
-      align-items: center;
-    }
-
-    .about-card-visual {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.9), rgba(13, 18, 30, 0.8));
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 2.25rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .about-card-visual::before {
-      content: '';
-      position: absolute;
-      top: -60px;
-      right: -60px;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent 70%);
-      border-radius: 50%;
-    }
-
-    .avatar-large {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      margin: 0 auto 1.5rem auto;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      border: 2px solid var(--accent-cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-size: 2.75rem;
-      font-weight: 800;
-      color: var(--accent-cyan);
-      box-shadow: 0 0 35px rgba(0, 212, 255, 0.3);
-      position: relative;
-    }
-
-    .about-name {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .about-role-tag {
-      color: var(--accent-cyan);
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .about-quick-specs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      text-align: left;
-      margin-top: 1.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .spec-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .spec-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .spec-value {
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
-    .about-text-lead {
-      font-size: 1.15rem;
-      color: var(--text-primary);
-      line-height: 1.8;
-      margin-bottom: 1.25rem;
-      font-weight: 400;
-    }
-
-    .about-text-p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      line-height: 1.75;
-      margin-bottom: 1.5rem;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-
-    .metric-box {
-      background: rgba(17, 24, 39, 0.6);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.25rem 1rem;
-      text-align: center;
-      transition: var(--transition-smooth);
-    }
-
-    .metric-box:hover {
-      border-color: var(--accent-cyan);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0, 212, 255, 0.1);
-    }
-
-    .metric-number {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      margin-bottom: 0.25rem;
-    }
-
-    .metric-label {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    /* ==========================================================================
-       SKILLS SECTION
-       ========================================================================== */
-    .skills-categories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .skill-category-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 1.75rem;
-      transition: var(--transition-smooth);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .skill-category-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-glow);
-      transform: translateY(-4px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-    }
-
-    .skill-category-header {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .category-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      background: rgba(0, 212, 255, 0.1);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(0, 212, 255, 0.2);
-    }
-
-    .category-title {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .skill-tags-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .skill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.4rem 0.85rem;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: var(--transition-smooth);
-    }
-
-    .skill-tag i {
-      font-size: 0.95rem;
-      color: var(--accent-cyan);
-    }
-
-    .skill-tag:hover {
-      background: rgba(0, 212, 255, 0.12);
-      border-color: var(--accent-cyan);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-
-    /* ==========================================================================
-       PROJECTS SECTION
-       ========================================================================== */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
-      gap: 2rem;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: var(--transition-smooth);
-      position: relative;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent-cyan);
-      background: var(--bg-card-hover);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 212, 255, 0.15);
-    }
-
-    .project-top-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .project-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      font-weight: 600;
-      text-transform: uppercase;
-      background: rgba(0, 212, 255, 0.1);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(0, 212, 255, 0.25);
-    }
-
-    .project-github-icon {
-      color: var(--text-secondary);
-      font-size: 1.35rem;
-      text-decoration: none;
-      transition: var(--transition-smooth);
-    }
-
-    .project-github-icon:hover {
-      color: var(--accent-cyan);
-      transform: scale(1.15);
-    }
-
-    .project-title {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.75rem;
-      line-height: 1.3;
-    }
-
-    .project-description {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-highlights {
-      list-style: none;
-      margin-bottom: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .project-highlights li {
-      font-size: 0.88rem;
-      color: #d1d5db;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      line-height: 1.55;
-    }
-
-    .project-highlights li i {
-      color: var(--accent-cyan);
-      font-size: 0.8rem;
-      margin-top: 0.25rem;
-      flex-shrink: 0;
-    }
-
-    .project-tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .tech-pill {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 0.25rem 0.65rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 6px;
-      color: var(--text-secondary);
-    }
-
-    .project-footer {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .project-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: var(--transition-smooth);
-    }
-
-    .project-btn-primary {
-      background: rgba(0, 212, 255, 0.12);
-      border: 1px solid var(--accent-cyan);
-      color: var(--accent-cyan);
-    }
-
-    .project-btn-primary:hover {
-      background: var(--accent-cyan);
-      color: var(--bg-darker);
-      box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
-    }
-
-    /* ==========================================================================
-       EDUCATION & CERTIFICATIONS
-       ========================================================================== */
-    .edu-cert-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 3rem;
-    }
-
-    .timeline {
-      position: relative;
-      padding-left: 2rem;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 7px;
-      height: 100%;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent-cyan), rgba(0, 212, 255, 0.1));
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 2.25rem;
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: -2rem;
-      top: 4px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--bg-darker);
-      border: 2px solid var(--accent-cyan);
-      box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
-    }
-
-    .timeline-period {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent-cyan);
-      margin-bottom: 0.35rem;
-      font-weight: 600;
-    }
-
-    .timeline-degree {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.3rem;
-    }
-
-    .timeline-institution {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.5rem;
-    }
-
-    .timeline-detail {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* Certification Card */
-    .cert-showcase-card {
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.85), rgba(12, 17, 29, 0.9));
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 2.25rem;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .cert-showcase-card::after {
-      content: '';
-      position: absolute;
-      top: -50px;
-      right: -50px;
-      width: 160px;
-      height: 160px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.15), transparent 70%);
-      border-radius: 50%;
-    }
-
-    .cert-icon-wrap {
-      width: 58px;
-      height: 58px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      color: #f59e0b;
-    }
-
-    .cert-title {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.35rem;
-    }
-
-    .cert-issuer {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: #f59e0b;
-      margin-bottom: 0.75rem;
-    }
-
-    .cert-desc {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .cert-topics-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .cert-topics-list li {
-      font-size: 0.85rem;
-      color: #d1d5db;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .cert-topics-list li i {
-      color: #10b981;
-      font-size: 0.8rem;
-    }
-
-    .cert-badge-tag {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
-      border-radius: 50px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: var(--accent-teal);
-    }
-
-    /* ==========================================================================
-       INTERACTIVE CLI / TERMINAL SECTION
-       ========================================================================== */
-    .interactive-cli-box {
-      background: #090d16;
-      border: 1px solid rgba(0, 212, 255, 0.25);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
-    }
-
-    .cli-bar {
-      background: #111726;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .cli-screen {
-      padding: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      min-height: 240px;
-      max-height: 380px;
-      overflow-y: auto;
-    }
-
-    .cli-input-line {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .cli-input {
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      flex: 1;
-    }
-
-    /* ==========================================================================
-       CONTACT SECTION
-       ========================================================================== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 3.5rem;
-      align-items: flex-start;
-    }
-
-    .contact-info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .contact-item-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      text-decoration: none;
-      color: inherit;
-      transition: var(--transition-smooth);
-    }
-
-    .contact-item-card:hover {
-      border-color: var(--accent-cyan);
-      background: var(--bg-card-hover);
-      transform: translateX(4px);
-    }
-
-    .contact-item-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      background: rgba(0, 212, 255, 0.1);
-      border: 1px solid rgba(0, 212, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      color: var(--accent-cyan);
-      flex-shrink: 0;
-    }
-
-    .contact-item-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .contact-item-value {
-      font-size: 1rem;
-      color: var(--text-primary);
-      font-weight: 500;
-      word-break: break-all;
-    }
-
-    /* Contact Form */
-    .contact-form-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 2.25rem;
-    }
-
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 0.5rem;
-    }
-
-    .form-input,
-    .form-textarea {
-      width: 100%;
-      background: rgba(8, 12, 20, 0.6);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.8rem 1rem;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      transition: var(--transition-smooth);
-    }
-
-    .form-input:focus,
-    .form-textarea:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
-      background: rgba(8, 12, 20, 0.85);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: #10b981;
-      color: #fff;
-      padding: 0.85rem 1.5rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: var(--transition-smooth);
-      z-index: 2000;
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    /* ==========================================================================
-       FOOTER
-       ========================================================================== */
-    .footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 40px 0;
-      background: #060910;
-    }
-
-    .footer-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-
-    .footer-copy {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .footer-link {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.88rem;
-      transition: var(--transition-smooth);
-    }
-
-    .footer-link:hover {
-      color: var(--accent-cyan);
-    }
-
-    .back-to-top {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: var(--transition-smooth);
-    }
-
-    .back-to-top:hover {
-      background: var(--accent-cyan);
-      color: var(--bg-darker);
-    }
-
-    /* ==========================================================================
-       RESPONSIVE DESIGN (MEDIA QUERIES)
-       ========================================================================== */
-    @media (max-width: 992px) {
-      .hero-grid,
-      .about-grid,
-      .edu-cert-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-
-      .hero-title {
-        font-size: 2.75rem;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .navbar {
-        height: 64px;
-      }
-
-      .hamburger {
-        display: block;
-      }
-
-      .nav-links {
-        position: fixed;
-        top: 64px;
-        left: 0;
-        width: 100%;
-        background: rgba(11, 15, 25, 0.98);
-        backdrop-filter: blur(20px);
-        flex-direction: column;
-        padding: 2rem 1.5rem;
-        gap: 1.5rem;
-        border-bottom: 1px solid var(--border-subtle);
-        transform: translateY(-150%);
-        transition: transform 0.35s ease;
-      }
-
-      .nav-links.open {
-        transform: translateY(0);
-      }
-
-      .nav-cta-btn {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .hero {
-        padding-top: 80px;
-        text-align: left;
-      }
-
-      .hero-title {
-        font-size: 2.25rem;
-      }
-
-      .typing-container {
-        font-size: 1.15rem;
-      }
-
-      .skills-categories-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .metrics-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-title {
-        font-size: 1.9rem;
-      }
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--border-accent); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; }
+    .terminal {
+      background: #050811; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+    }
+    .term-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.65rem 1rem; background: #0d1323; border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .term-body {
+      padding: 1rem; font-family: var(--font-mono); font-size: 0.82rem;
+      height: 290px; overflow-y: auto; color: #cbd5e1;
+    }
+    .term-input-row {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1rem; border-top: 1px solid var(--border); background: #0a0f1d;
+      font-family: var(--font-mono); font-size: 0.82rem;
+    }
+    .term-input-row input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text); font-family: var(--font-mono); font-size: 0.82rem;
+    }
+    section { padding: 3rem 0; border-top: 1px solid rgba(148,163,184,0.09); }
+    .sec-tag { font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; }
+    h2 { font-family: var(--font-display); font-size: 1.75rem; margin: 0.3rem 0 1.4rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+    .card.featured { grid-column: span 2; border-color: rgba(56,189,248,0.4); background: linear-gradient(145deg, rgba(14,22,40,0.95), rgba(15,23,42,0.85)); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
+    .badge {
+      display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 0.22rem 0.6rem;
+      border-radius: 999px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28);
+    }
+    .badge.cert { background: rgba(16,185,129,0.12); color: #6ee7b7; border-color: rgba(16,185,129,0.3); }
+    .badge.spec { background: rgba(59,130,246,0.12); color: #93c5fd; border-color: rgba(59,130,246,0.3); }
+    .badge.train { background: rgba(245,158,11,0.12); color: #fcd34d; border-color: rgba(245,158,11,0.3); }
+    h3 { font-size: 1.08rem; margin-bottom: 0.45rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.7rem; }
+    ul.clean { padding-left: 1.15rem; color: #cbd5e1; font-size: 0.91rem; }
+    ul.clean li { margin-bottom: 0.42rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: 0.85rem; }
+    .tag {
+      font-family: var(--font-mono); font-size: 0.75rem; padding: 0.2rem 0.55rem;
+      border-radius: 6px; background: rgba(148,163,184,0.1); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.14);
+    }
+    footer { padding: 2rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card.featured { grid-column: span 1; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- ========================================================================
-       NAVBAR
-       ======================================================================== -->
-  <nav class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="#home" class="brand-logo">
-        <span class="logo-badge">BD</span>
-        <span>Bulbul Das</span>
-      </a>
-
-      <button class="hamburger" id="hamburger" aria-label="Toggle Navigation">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#terminal" class="nav-link">Terminal</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-        <li>
-          <a href="#contact" class="nav-cta-btn">
-            <i class="fa-solid fa-paper-plane"></i> Hire Me
-          </a>
-        </li>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">bulbul<span>.devops</span></div>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- ========================================================================
-       HERO SECTION
-       ======================================================================== -->
-  <header class="hero" id="home">
-    <div class="container">
+  <main class="container">
+    <section class="hero" style="border-top:none;">
       <div class="hero-grid">
-        
-        <!-- Left Hero Content -->
-        <div class="hero-content">
-          <div class="status-badge">
-            <span class="pulse-dot"></span>
-            <span>Available for Cloud & DevOps Opportunities</span>
-          </div>
-
-          <h1 class="hero-title">
-            Hi, I'm <span class="gradient-text">Bulbul Das</span>
-          </h1>
-
-          <div class="typing-container">
-            <span id="typedText"></span>
-            <span class="typing-cursor"></span>
-          </div>
-
-          <p class="hero-description">
-            Hands-on Cloud & DevOps Engineer and MCA student specialized in architecting, automating, and deploying production-ready workloads on AWS. Experienced with Docker, Kubernetes, Terraform, CI/CD pipelines, and Agentic AI systems.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              <i class="fa-solid fa-laptop-code"></i> View Projects
-            </a>
-            <a href="#terminal" class="btn btn-secondary">
-              <i class="fa-solid fa-terminal"></i> Interactive Shell
-            </a>
-            <a href="mailto:dasbulbul215@gmail.com" class="btn btn-secondary">
-              <i class="fa-solid fa-envelope"></i> Get in Touch
-            </a>
-          </div>
-
-          <div class="hero-socials">
-            <a href="https://github.com/dasBulbul03" target="_blank" rel="noopener noreferrer" class="hero-social-link" title="GitHub">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a href="mailto:dasbulbul215@gmail.com" class="hero-social-link" title="Email">
-              <i class="fa-solid fa-envelope"></i>
-            </a>
-            <a href="tel:7076492668" class="hero-social-link" title="Phone">
-              <i class="fa-solid fa-phone"></i>
-            </a>
-            <a href="#terminal" class="hero-social-link" title="CLI Terminal">
-              <i class="fa-solid fa-code"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Terminal Mockup -->
-        <div class="hero-terminal-wrapper">
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </div>
-              <div class="terminal-title">bulbul@cloud-controller:~</div>
-              <div><i class="fa-solid fa-shield-halved" style="color: #10b981; font-size: 0.8rem;"></i></div>
-            </div>
-            <div class="terminal-body">
-              <div>
-                <span class="t-prompt">➜</span> <span class="t-path">~/infrastructure</span> <span class="t-cmd">terraform apply -auto-approve</span>
-              </div>
-              <div class="t-output">
-                aws_vpc.prod: Creating...<br/>
-                aws_eks_cluster.core: Creation complete after 42s<br/>
-                <span class="t-success">✔ Apply complete! Resources: 18 added, 0 changed, 0 destroyed.</span>
-              </div>
-
-              <div>
-                <span class="t-prompt">➜</span> <span class="t-path">~/agentic-ai</span> <span class="t-cmd">docker compose up -d</span>
-              </div>
-              <div class="t-output">
-                [+] Running 4/4<br/>
-                ✔ Container sovereign-ollama    <span class="t-accent">Healthy</span><br/>
-                ✔ Container sovereign-qdrant    <span class="t-accent">Healthy</span><br/>
-                ✔ Container sovereign-fastapi   <span class="t-accent">Healthy</span><br/>
-                ✔ Container sovereign-sandbox   <span class="t-accent">Isolated</span>
-              </div>
-
-              <div>
-                <span class="t-prompt">➜</span> <span class="t-path">~/current-status</span> <span class="t-cmd">./check-health.sh</span>
-              </div>
-              <div class="t-output">
-                STATUS: <span class="t-badge">OPEN TO WORK</span><br/>
-                TARGET: Cloud Engineer / DevOps / Platform Eng<br/>
-                LOCATION: Kolkata, India (Remote / Hybrid Ready)
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </header>
-
-  <!-- ========================================================================
-       ABOUT SECTION
-       ======================================================================== -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-user-astronaut"></i> Background</span>
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">Bridging scalable cloud infrastructure with automated modern software pipelines.</p>
-      </div>
-
-      <div class="about-grid">
-        <!-- Visual Column -->
-        <div class="about-card-visual">
-          <div class="avatar-large">BD</div>
-          <h3 class="about-name">Bulbul Das</h3>
-          <p class="about-role-tag">&lt; Cloud & DevOps Specialist /&gt;</p>
-          <p style="color: var(--text-secondary); font-size: 0.9rem;">
-            Siliguri Institute of Technology | MCA (2026–2028)
-          </p>
-
-          <div class="about-quick-specs">
-            <div class="spec-item">
-              <span class="spec-label">Location</span>
-              <span class="spec-value"><i class="fa-solid fa-location-dot" style="color: var(--accent-cyan);"></i> Kolkata, India</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Certification</span>
-              <span class="spec-value"><i class="fa-solid fa-award" style="color: #f59e0b;"></i> AWS Solutions Architect</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Active Research</span>
-              <span class="spec-value"><i class="fa-solid fa-microchip" style="color: var(--accent-teal);"></i> ELSA AI (Apple Silicon)</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Focus</span>
-              <span class="spec-value"><i class="fa-solid fa-server" style="color: var(--accent-purple);"></i> Cloud & Platforms</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Content Column -->
-        <div class="about-content">
-          <h3 class="about-text-lead">
-            Passionate about transforming manual workflows into resilient, automated, and observable cloud platforms.
-          </h3>
-          <p class="about-text-p">
-            I am an MCA student and hands-on Cloud/DevOps engineering candidate with practical experience provisioning, containerizing, automating, and deploying full-stack and distributed applications on AWS.
-          </p>
-          <p class="about-text-p">
-            My skill set bridges infrastructure and code: from managing AWS EC2, S3, Lambda, and IAM with Terraform, to writing CI/CD automation in GitHub Actions, containerizing environments with Docker, and building backend services in Java, Spring Boot, and Python.
-          </p>
-          <p class="about-text-p">
-            Currently, I am also developing <strong>ELSA</strong>, a local terminal-based coding AI agent optimized for Apple Silicon, alongside high-security agentic platforms like <strong>SOVEREIGN-AI</strong> with isolated Docker sandboxes and retrieval-augmented intelligence.
-          </p>
-
-          <!-- Key Metrics -->
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <div class="metric-number">4+</div>
-              <div class="metric-label">Production Architectures</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-number">AWS</div>
-              <div class="metric-label">Certified Solutions Architect</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-number">100%</div>
-              <div class="metric-label">Automated CI/CD Delivery</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       SKILLS SECTION
-       ======================================================================== -->
-  <section id="skills" style="background: rgba(11, 15, 25, 0.4);">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-layer-group"></i> Technical Arsenal</span>
-        <h2 class="section-title">Skills & Technologies</h2>
-        <p class="section-subtitle">A curated set of technologies I use to build scalable cloud architectures and automated pipelines.</p>
-      </div>
-
-      <div class="skills-categories-grid">
-
-        <!-- Category 1: Cloud & AWS -->
-        <div class="skill-category-card">
-          <div class="skill-category-header">
-            <div class="category-icon"><i class="fa-brands fa-aws"></i></div>
-            <h3 class="category-title">Cloud & AWS</h3>
-          </div>
-          <div class="skill-tags-wrapper">
-            <span class="skill-tag"><i class="fa-solid fa-server"></i> AWS EC2</span>
-            <span class="skill-tag"><i class="fa-solid fa-bucket"></i> AWS S3</span>
-            <span class="skill-tag"><i class="fa-solid fa-bolt"></i> AWS Lambda</span>
-            <span class="skill-tag"><i class="fa-solid fa-key"></i> AWS IAM</span>
-            <span class="skill-tag"><i class="fa-solid fa-chart-line"></i> CloudWatch</span>
-            <span class="skill-tag"><i class="fa-solid fa-terminal"></i> AWS CLI</span>
-            <span class="skill-tag"><i class="fa-solid fa-shield"></i> Security Groups</span>
-            <span class="skill-tag"><i class="fa-solid fa-cloud"></i> Serverless Architecture</span>
-          </div>
-        </div>
-
-        <!-- Category 2: DevOps & CI/CD -->
-        <div class="skill-category-card">
-          <div class="skill-category-header">
-            <div class="category-icon"><i class="fa-solid fa-infinity"></i></div>
-            <h3 class="category-title">DevOps & CI/CD</h3>
-          </div>
-          <div class="skill-tags-wrapper">
-            <span class="skill-tag"><i class="fa-brands fa-github"></i> GitHub Actions</span>
-            <span class="skill-tag"><i class="fa-solid fa-network-wired"></i> CI/CD Pipelines</span>
-            <span class="skill-tag"><i class="fa-brands fa-docker"></i> Docker Hub</span>
-            <span class="skill-tag"><i class="fa-solid fa-server"></i> Nginx Reverse Proxy</span>
-            <span class="skill-tag"><i class="fa-solid fa-terminal"></i> SSH-based Deployments</span>
-            <span class="skill-tag"><i class="fa-solid fa-gears"></i> Workflow Automation</span>
-            <span class="skill-tag"><i class="fa-brands fa-git-alt"></i> Git Version Control</span>
-          </div>
-        </div>
-
-        <!-- Category 3: Infrastructure as Code & Containers -->
-        <div class="skill-category-card">
-          <div class="skill-category-header">
-            <div class="category-icon"><i class="fa-solid fa-cubes"></i></div>
-            <h3 class="category-title">IaC & Containerization</h3>
-          </div>
-          <div class="skill-tags-wrapper">
-            <span class="skill-tag"><i class="fa-solid fa-cube"></i> Terraform</span>
-            <span class="skill-tag"><i class="fa-brands fa-docker"></i> Docker</span>
-            <span class="skill-tag"><i class="fa-solid fa-layer-group"></i> Docker Compose</span>
-            <span class="skill-tag"><i class="fa-solid fa-dharmachakra"></i> Kubernetes (K8s)</span>
-            <span class="skill-tag"><i class="fa-solid fa-file-code"></i> Infrastructure Provisioning</span>
-            <span class="skill-tag"><i class="fa-solid fa-sliders"></i> Config Management</span>
-          </div>
-        </div>
-
-        <!-- Category 4: Programming & Backend -->
-        <div class="skill-category-card">
-          <div class="skill-category-header">
-            <div class="category-icon"><i class="fa-solid fa-code"></i></div>
-            <h3 class="category-title">Programming & Backend</h3>
-          </div>
-          <div class="skill-tags-wrapper">
-            <span class="skill-tag"><i class="fa-brands fa-java"></i> Java</span>
-            <span class="skill-tag"><i class="fa-solid fa-leaf"></i> Spring Boot</span>
-            <span class="skill-tag"><i class="fa-brands fa-python"></i> Python</span>
-            <span class="skill-tag"><i class="fa-solid fa-arrow-right-arrow-left"></i> RESTful APIs</span>
-            <span class="skill-tag"><i class="fa-solid fa-database"></i> MySQL</span>
-            <span class="skill-tag"><i class="fa-solid fa-database"></i> PostgreSQL</span>
-            <span class="skill-tag"><i class="fa-solid fa-database"></i> SQLite</span>
-          </div>
-        </div>
-
-        <!-- Category 5: Systems & Networking -->
-        <div class="skill-category-card">
-          <div class="skill-category-header">
-            <div class="category-icon"><i class="fa-brands fa-linux"></i></div>
-            <h3 class="category-title">Systems & Linux</h3>
-          </div>
-          <div class="skill-tags-wrapper">
-            <span class="skill-tag"><i class="fa-brands fa-linux"></i> Linux Administration</span>
-            <span class="skill-tag"><i class="fa-solid fa-terminal"></i> Bash / Shell Scripting</span>
-            <span class="skill-tag"><i class="fa-solid fa-key"></i> SSH Key Management</span>
-            <span class="skill-tag"><i class="fa-solid fa-network-wired"></i> TCP/IP & Networking</span>
-            <span class="skill-tag"><i class="fa-solid fa-shield-virus"></i> Firewall & Security</span>
-          </div>
-        </div>
-
-        <!-- Category 6: AI & Agentic Systems -->
-        <div class="skill-category-card">
-          <div class="skill-category-header">
-            <div class="category-icon"><i class="fa-solid fa-robot"></i></div>
-            <h3 class="category-title">AI & Agentic Systems</h3>
-          </div>
-          <div class="skill-tags-wrapper">
-            <span class="skill-tag"><i class="fa-solid fa-brain"></i> Local LLMs (Ollama)</span>
-            <span class="skill-tag"><i class="fa-solid fa-vector-square"></i> Vector DBs (Qdrant)</span>
-            <span class="skill-tag"><i class="fa-solid fa-diagram-project"></i> RAG Architecture</span>
-            <span class="skill-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Engineering</span>
-            <span class="skill-tag"><i class="fa-solid fa-box-archive"></i> Docker Sandboxes</span>
-            <span class="skill-tag"><i class="fa-solid fa-screwdriver-wrench"></i> AI Tool Calling</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       PROJECTS SECTION
-       ======================================================================== -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-diagram-project"></i> Portfolio Works</span>
-        <h2 class="section-title">Featured Projects</h2>
-        <p class="section-subtitle">Real-world implementations spanning agentic AI systems, automated CI/CD pipelines, and cloud-native serverless deployments.</p>
-      </div>
-
-      <div class="projects-grid">
-
-        <!-- Project 1: SOVEREIGN-AI -->
-        <div class="project-card">
-          <div>
-            <div class="project-top-row">
-              <span class="project-badge"><i class="fa-solid fa-shield-halved"></i> Agentic AI / RAG</span>
-              <a href="https://github.com/dasBulbul03/SOVEREIGN-AI" target="_blank" rel="noopener noreferrer" class="project-github-icon" title="View Repository">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-
-            <h3 class="project-title">SOVEREIGN-AI — Secure Local-First Agentic AI Workbench</h3>
-            
-            <p class="project-description">
-              A private, local-first Agentic AI platform built for confidential industrial data using local LLMs, RAG, document intelligence, and verifiable evidence-based responses.
-            </p>
-
-            <ul class="project-highlights">
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Engineered PDF/OCR parsing, versioned Qdrant vector indexing, and deterministic model routing.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Architected a network-isolated Docker sandbox for safe execution of AI-generated code with strict resource quotas.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Integrated PostgreSQL, Qdrant, Ollama, and Docker Compose with full audit tracing and report generation.</span>
-              </li>
-            </ul>
-
-            <div class="project-tech-stack">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">FastAPI</span>
-              <span class="tech-pill">Next.js</span>
-              <span class="tech-pill">TypeScript</span>
-              <span class="tech-pill">Ollama</span>
-              <span class="tech-pill">Qdrant</span>
-              <span class="tech-pill">PostgreSQL</span>
-              <span class="tech-pill">Docker</span>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <a href="https://github.com/dasBulbul03/SOVEREIGN-AI" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
-              <i class="fa-brands fa-github"></i> Explore Repository
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 2: Task Manager CI/CD -->
-        <div class="project-card">
-          <div>
-            <div class="project-top-row">
-              <span class="project-badge"><i class="fa-solid fa-arrows-spin"></i> DevOps CI/CD</span>
-              <a href="https://github.com/dasBulbul03/task-manager-devops" target="_blank" rel="noopener noreferrer" class="project-github-icon" title="View Repository">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-
-            <h3 class="project-title">Task Manager — Full-Stack CI/CD Deployment</h3>
-            
-            <p class="project-description">
-              End-to-end continuous integration and automated deployment pipeline delivering a multi-container Spring Boot and React application directly to an AWS EC2 instance.
-            </p>
-
-            <ul class="project-highlights">
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Developed full-stack app containerized with multi-stage Docker builds for optimized image sizes.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Engineered GitHub Actions workflow to build, test, package, and push images to Docker Hub on every commit.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Automated zero-downtime SSH deployment to AWS EC2 with security groups and container network segregation.</span>
-              </li>
-            </ul>
-
-            <div class="project-tech-stack">
-              <span class="tech-pill">Java</span>
-              <span class="tech-pill">Spring Boot</span>
-              <span class="tech-pill">React</span>
-              <span class="tech-pill">Docker</span>
-              <span class="tech-pill">GitHub Actions</span>
-              <span class="tech-pill">AWS EC2</span>
-              <span class="tech-pill">Linux</span>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <a href="https://github.com/dasBulbul03/task-manager-devops" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
-              <i class="fa-brands fa-github"></i> Explore Repository
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 3: Serverless AI Resume Analyzer Platform -->
-        <div class="project-card">
-          <div>
-            <div class="project-top-row">
-              <span class="project-badge"><i class="fa-solid fa-cloud"></i> Serverless IaC</span>
-              <a href="https://github.com/dasBulbul03/Profile" target="_blank" rel="noopener noreferrer" class="project-github-icon" title="View Repository">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-
-            <h3 class="project-title">Serverless AI Resume Analyzer Platform</h3>
-            
-            <p class="project-description">
-              Event-driven serverless cloud platform designed to parse, analyze, and match technical resumes against job specifications with high availability and minimal cost.
-            </p>
-
-            <ul class="project-highlights">
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Managed entire cloud infrastructure via Terraform declarations (S3, Lambda, API Gateway, DynamoDB).</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Architected event-driven ingestion pipeline triggering asynchronous Lambda execution on S3 object creation.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Built with AWS Free Tier considerations, CloudWatch observability, and strict least-privilege IAM policies.</span>
-              </li>
-            </ul>
-
-            <div class="project-tech-stack">
-              <span class="tech-pill">AWS Lambda</span>
-              <span class="tech-pill">Terraform</span>
-              <span class="tech-pill">API Gateway</span>
-              <span class="tech-pill">AWS S3</span>
-              <span class="tech-pill">DynamoDB</span>
-              <span class="tech-pill">IAM</span>
-              <span class="tech-pill">Python</span>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <a href="https://github.com/dasBulbul03/Profile" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
-              <i class="fa-brands fa-github"></i> Explore Repository
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 4: Portfolio Containerized AWS Deployment -->
-        <div class="project-card">
-          <div>
-            <div class="project-top-row">
-              <span class="project-badge"><i class="fa-solid fa-server"></i> Cloud Hosting</span>
-              <a href="https://github.com/dasBulbul03/Profile" target="_blank" rel="noopener noreferrer" class="project-github-icon" title="View Repository">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-
-            <h3 class="project-title">Portfolio Platform — Containerized AWS Deployment</h3>
-            
-            <p class="project-description">
-              Production-grade personal web infrastructure containerized with custom Nginx web server and continuously deployed to AWS cloud virtual machines.
-            </p>
-
-            <ul class="project-highlights">
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Packaged high-performance static web application into lightweight alpine-based Nginx container.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Configured automated build and release workflow via GitHub Actions into Docker Hub repository.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-check"></i>
-                <span>Automated host-level provisioning and container orchestration with secure SSH keys on AWS EC2.</span>
-              </li>
-            </ul>
-
-            <div class="project-tech-stack">
-              <span class="tech-pill">HTML5/CSS3</span>
-              <span class="tech-pill">Docker</span>
-              <span class="tech-pill">Nginx</span>
-              <span class="tech-pill">GitHub Actions</span>
-              <span class="tech-pill">AWS EC2</span>
-              <span class="tech-pill">Docker Hub</span>
-            </div>
-          </div>
-
-          <div class="project-footer">
-            <a href="https://github.com/dasBulbul03/Profile" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
-              <i class="fa-brands fa-github"></i> Explore Repository
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       EDUCATION & CERTIFICATIONS SECTION
-       ======================================================================== -->
-  <section id="education" style="background: rgba(11, 15, 25, 0.4);">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Qualifications</span>
-        <h2 class="section-title">Education & Certifications</h2>
-        <p class="section-subtitle">Academic foundations and verified industry cloud certifications.</p>
-      </div>
-
-      <div class="edu-cert-grid">
-        
-        <!-- Education Column -->
         <div>
-          <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
-            <i class="fa-solid fa-building-columns" style="color: var(--accent-cyan);"></i> Academic Journey
-          </h3>
-
-          <div class="timeline">
-            <!-- Degree 1 -->
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">2026 – 2028 (Ongoing)</div>
-              <h4 class="timeline-degree">Master of Computer Applications (MCA)</h4>
-              <div class="timeline-institution">Siliguri Institute of Technology, West Bengal</div>
-              <p class="timeline-detail">
-                Advanced studies in distributed systems, cloud computing, enterprise application architectures, and advanced algorithms.
-              </p>
-            </div>
-
-            <!-- Degree 2 -->
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">2022 – 2025</div>
-              <h4 class="timeline-degree">Bachelor of Computer Applications (BCA)</h4>
-              <div class="timeline-institution">Siliguri Institute of Technology, West Bengal</div>
-              <p class="timeline-detail">
-                Comprehensive training in software engineering, object-oriented programming (Java/C++), database systems, computer networks, and operating systems.
-              </p>
-            </div>
-
-            <!-- Additional Experience -->
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-period">Experience</div>
-              <h4 class="timeline-degree">Project & Technical Coordination</h4>
-              <div class="timeline-institution">Digital & Technology Projects</div>
-              <p class="timeline-detail">
-                Hands-on exposure to client coordination, sprint milestone planning, technical task alignment, and transition towards core cloud engineering.
-              </p>
-            </div>
+          <div class="pill"><i class="fa-solid fa-circle-check"></i> Open to Junior DevOps &amp; AWS Cloud Roles</div>
+          <h1>Bulbul Das — <span class="gradient">Junior DevOps &amp; AWS Cloud Engineer</span></h1>
+          <p class="lead">
+            MCA candidate (2026–2028, Siliguri Institute of Technology) building modular Terraform infrastructure,
+            multi-cloud disaster recovery systems, OIDC-secured GitHub Actions CI/CD pipelines, and Prometheus/Grafana/Loki observability stacks.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects"><i class="fa-solid fa-diagram-project"></i> View Projects</a>
+            <a class="btn" href="https://github.com/dasBulbul03" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/bulbul-das-252029348/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a class="btn" href="mailto:dasbulbul215@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
           </div>
         </div>
 
-        <!-- Certification Column -->
-        <div>
-          <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
-            <i class="fa-solid fa-certificate" style="color: #f59e0b;"></i> Verified Credentials
-          </h3>
-
-          <div class="cert-showcase-card">
-            <div style="display: flex; align-items: center; justify-content: space-between;">
-              <div class="cert-icon-wrap">
-                <i class="fa-brands fa-aws"></i>
-              </div>
-              <span class="cert-badge-tag"><i class="fa-solid fa-circle-check"></i> Completed</span>
+        <div class="terminal">
+          <div class="term-bar">
+            <div class="dots">
+              <span class="dot" style="background:#ef4444;"></span>
+              <span class="dot" style="background:#f59e0b;"></span>
+              <span class="dot" style="background:#10b981;"></span>
             </div>
-
-            <div>
-              <h4 class="cert-title">AWS Cloud Solutions Architect</h4>
-              <div class="cert-issuer">Amazon Web Services Professional Certificate</div>
-              <p class="cert-desc">
-                Comprehensive professional program validating core and advanced architectural patterns for designing resilient, high-performing, cost-optimized, and secure applications on AWS.
-              </p>
+            <span>bulbul@cloud-ops — bash</span>
+          </div>
+          <div class="term-body" id="cliOutput">
+            <div><span style="color:#10b981;">$</span> whoami</div>
+            <div style="margin-bottom:0.7rem;">Bulbul Das — Junior DevOps &amp; AWS Cloud Engineer (Siliguri, India)</div>
+            <div><span style="color:#10b981;">$</span> cat verified_stack.txt</div>
+            <div style="margin-bottom:0.7rem;">
+              • AWS: ECS Fargate, EC2, RDS, ElastiCache, ALB, VPC, IAM OIDC, SSM<br/>
+              • IaC &amp; Config: Terraform (Modular + S3 Remote State), Ansible<br/>
+              • Observability: Prometheus, Grafana (11 panels), Loki, cAdvisor v0.61.1<br/>
+              • CI/CD &amp; Sec: GitHub Actions, Trivy, Gitleaks, Checkov, Docker
             </div>
-
-            <ul class="cert-topics-list">
-              <li><i class="fa-solid fa-check"></i> AWS Cloud Technical Essentials & Multi-tier Architecture</li>
-              <li><i class="fa-solid fa-check"></i> Architecting Resilient Solutions on AWS</li>
-              <li><i class="fa-solid fa-check"></i> Building Secure, Decoupled & Serverless Solutions</li>
-              <li><i class="fa-solid fa-check"></i> IAM Least-Privilege Policies & CloudWatch Observability</li>
-            </ul>
-
-            <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between;">
-              <span style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);">Issuer: AWS Professional Series</span>
-              <a href="#contact" class="project-btn project-btn-primary" style="font-size: 0.8rem; padding: 0.35rem 0.85rem;">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Verify
-              </a>
-            </div>
+            <div style="color:#64748b;">Type <strong>help</strong>, <strong>projects</strong>, <strong>experience</strong>, or <strong>certs</strong> below:</div>
           </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       INTERACTIVE TERMINAL SECTION
-       ======================================================================== -->
-  <section id="terminal">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-terminal"></i> Interactive Shell</span>
-        <h2 class="section-title">DevOps CLI Console</h2>
-        <p class="section-subtitle">Interact with my profile directly from your browser. Try typing commands like <code>skills</code>, <code>projects</code>, <code>whoami</code>, or <code>help</code>.</p>
-      </div>
-
-      <div class="interactive-cli-box">
-        <div class="cli-bar">
-          <div class="terminal-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">
-            guest@bulbul-das-terminal: ~ (zsh)
-          </div>
-          <div style="font-size: 0.75rem; color: var(--accent-cyan); font-family: var(--font-mono);">
-            LIVE SESSION
-          </div>
-        </div>
-
-        <div class="cli-screen" id="cliScreen">
-          <div style="color: #9ca3af; margin-bottom: 0.75rem;">
-            Welcome to Bulbul Das's Interactive Shell v1.0.0 (x86_64-aws-cloud)<br/>
-            Type <span style="color: var(--accent-cyan); font-weight: bold;">help</span> to see available commands or click the quick action chips below.
-          </div>
-          
-          <div id="cliOutput"></div>
-
-          <div class="cli-input-line">
-            <span style="color: #10b981; font-weight: bold;">guest@bulbul:~$</span>
-            <input type="text" class="cli-input" id="cliInput" placeholder="Type a command (e.g. 'help', 'projects', 'contact')..." autocomplete="off" />
+          <div class="term-input-row">
+            <span style="color:#10b981;">$</span>
+            <input id="cliInput" type="text" placeholder="help | projects | experience | certs | clear" autocomplete="off" />
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Quick Chips -->
-      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; justify-content: center;">
-        <button onclick="runCLICommand('whoami')" class="skill-tag" style="cursor: pointer; background: rgba(0, 212, 255, 0.08); border-color: rgba(0, 212, 255, 0.2);">
-          $ whoami
-        </button>
-        <button onclick="runCLICommand('skills')" class="skill-tag" style="cursor: pointer; background: rgba(0, 212, 255, 0.08); border-color: rgba(0, 212, 255, 0.2);">
-          $ skills
-        </button>
-        <button onclick="runCLICommand('projects')" class="skill-tag" style="cursor: pointer; background: rgba(0, 212, 255, 0.08); border-color: rgba(0, 212, 255, 0.2);">
-          $ projects
-        </button>
-        <button onclick="runCLICommand('cert')" class="skill-tag" style="cursor: pointer; background: rgba(0, 212, 255, 0.08); border-color: rgba(0, 212, 255, 0.2);">
-          $ cert
-        </button>
-        <button onclick="runCLICommand('contact')" class="skill-tag" style="cursor: pointer; background: rgba(0, 212, 255, 0.08); border-color: rgba(0, 212, 255, 0.2);">
-          $ contact
-        </button>
-        <button onclick="runCLICommand('clear')" class="skill-tag" style="cursor: pointer; background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1);">
-          $ clear
-        </button>
+    <section id="experience">
+      <div class="sec-tag">Experience</div>
+      <h2>Hands-On Engineering &amp; Delivery</h2>
+      <div class="grid-2">
+        <div class="card" style="grid-column: span 1;">
+          <div class="card-top">
+            <span class="badge">DevOps Internship</span>
+            <span class="meta" style="margin:0;">Nov 2026 – Present • Remote</span>
+          </div>
+          <h3>DevOps Engineer Intern — PearlThoughts</h3>
+          <div class="meta">Project: Frappe CRM Cloud Infrastructure, Automation &amp; Observability</div>
+          <ul class="clean">
+            <li><strong>EC2 Observability Stack:</strong> Provisioned AWS EC2 (<code>c7i-flex.large</code>) via Terraform and SSH-less SSM Session Manager; deployed a 12-container monitoring stack (Prometheus, Grafana 11 panels, Loki, Promtail, cAdvisor <code>v0.61.1</code>, DB/HTTP exporters) and resolved Docker 29 <code>overlayfs</code> cAdvisor metric failures.</li>
+            <li><strong>ECS Blue-Green &amp; FinOps IaC:</strong> Built Terraform modules for multi-AZ VPC, ALB, ECS Fargate + CodeDeploy Blue-Green traffic shifting, RDS MariaDB, ElastiCache Redis, CloudWatch alarms, Fargate Spot capacity providers, and S3 Gateway endpoints.</li>
+            <li><strong>Python Ops, Ansible &amp; DevSecOps:</strong> Created Python stdlib CLI tools for SHA-256 verified backups &amp; 7-snapshot retention (<code>backup_manager.py</code>) and container health/log recovery (<code>monitor.py</code>), 3 Ansible roles, plus Trivy/Gitleaks/Checkov security reports.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Terraform</span><span class="tag">AWS ECS / EC2</span><span class="tag">Prometheus &amp; Grafana</span><span class="tag">Loki</span><span class="tag">Ansible</span><span class="tag">Python</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <span class="badge">Earlier Roles</span>
+            <span class="meta" style="margin:0;">Dec 2025 – Nov 2026</span>
+          </div>
+          <h3>DevOps Engineer Intern — Zetheta Algorithms Pvt. Ltd.</h3>
+          <div class="meta">Nov 2026 • Remote, India</div>
+          <ul class="clean" style="margin-bottom:1.1rem;">
+            <li>Built GitHub Actions workflows for multi-stage Docker builds and container registry publishing (ECR/Docker Hub).</li>
+            <li>Validated Terraform AWS infrastructure across EC2, VPC, IAM, S3, and CloudWatch runtime diagnostics.</li>
+          </ul>
+          <h3>Project Coordinator — Digital Piloto Pvt. Ltd.</h3>
+          <div class="meta">Dec 2025 – Mar 2026 • On-site, India</div>
+          <ul class="clean">
+            <li>Coordinated sprint execution, technical dependencies, and client-facing delivery milestones across engineering teams.</li>
+          </ul>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section id="projects">
+      <div class="sec-tag">Engineering Portfolio</div>
+      <h2>Featured Cloud &amp; DevOps Projects</h2>
+      <div class="grid-2">
+        <div class="card featured">
+          <div class="card-top">
+            <span class="badge"><i class="fa-solid fa-star"></i> Primary Architecture Project — Multi-Cloud DR</span>
+            <a href="https://github.com/dasBulbul03/failover-app" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> github.com/dasBulbul03/failover-app</a>
+          </div>
+          <h3>Multi-Cloud Disaster Recovery &amp; Failover Platform (<code>failover-app</code>)</h3>
+          <div class="meta">AWS (Primary: ap-southeast-2) &rarr; Microsoft Azure (Secondary DR: eastus)</div>
+          <ul class="clean">
+            <li><strong>Modular Multi-Cloud IaC:</strong> Engineered 8 reusable AWS Terraform modules (VPC, ALB, ECS Fargate, ECR, RDS PostgreSQL 16, IAM OIDC, CloudWatch monitoring, AWS Budgets FinOps alerts) alongside Azure Terraform &amp; Bicep DR provisioning (App Service, PostgreSQL Flexible Server, Key Vault, Log Analytics).</li>
+            <li><strong>Split-Brain Fencing &amp; DR Orchestration:</strong> Built a 640-line Bash failover/failback state-machine orchestrator (<code>scripts/failover/orchestrator.sh</code>) and SQL logical replication/fencing scripts enforcing lock-file guards, primary write fencing, and LSN/row-count convergence verification before promotion.</li>
+            <li><strong>Application &amp; Containerization:</strong> Containerized a Next.js 14 / TypeScript + PostgreSQL app with dual liveness/readiness probes (<code>HTTP 503</code> circuit-breaking) in a multi-stage non-root Alpine Dockerfile.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Terraform (AWS + Azure)</span><span class="tag">ECS Fargate</span><span class="tag">RDS PostgreSQL 16</span><span class="tag">Azure App Service</span><span class="tag">Bash Orchestration</span><span class="tag">Next.js 14</span>
+          </div>
+        </div>
 
-  <!-- ========================================================================
-       CONTACT SECTION
-       ======================================================================== -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Get In Touch</span>
-        <h2 class="section-title">Let's Build Something Together</h2>
-        <p class="section-subtitle">Whether you have an open role in Cloud/DevOps, a project idea, or just want to discuss platform architectures, my inbox is always open.</p>
-      </div>
+        <div class="card">
+          <div class="card-top">
+            <span class="badge">AWS ECS + DevSecOps CI/CD</span>
+            <a href="https://github.com/dasBulbul03/CampusShield" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Repository</a>
+          </div>
+          <h3>CampusShield — Automated AWS ECS &amp; OIDC Platform</h3>
+          <ul class="clean">
+            <li><strong>SHA-Pinned CI/CD &amp; OIDC:</strong> Automated <code>pytest</code>, <code>pip-audit</code>/<code>npm audit</code>, Gitleaks, and Trivy gates deploying non-root FastAPI/Nginx containers via GitHub OIDC to AWS ECR &amp; ECS Fargate (verified passing runs; resolved ID-qualified OIDC subject claim mismatch).</li>
+            <li><strong>Terraform State Bootstrap:</strong> Multi-AZ VPC, NAT, ALB, ECS, RDS Alembic migrations, and TLS-enforced encrypted S3 remote state bucket.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Terraform</span><span class="tag">ECS Fargate</span><span class="tag">GitHub OIDC</span><span class="tag">Trivy &amp; Gitleaks</span><span class="tag">FastAPI</span>
+          </div>
+        </div>
 
-      <div class="contact-grid">
-        <!-- Contact Information -->
-        <div class="contact-info-list">
-          <!-- Email Card -->
-          <a href="mailto:dasbulbul215@gmail.com" class="contact-item-card">
-            <div class="contact-item-icon">
-              <i class="fa-solid fa-envelope"></i>
-            </div>
-            <div>
-              <div class="contact-item-label">Email Directly</div>
-              <div class="contact-item-value">dasbulbul215@gmail.com</div>
-            </div>
-          </a>
+        <div class="card">
+          <div class="card-top">
+            <span class="badge">Cloud &amp; Observability</span>
+            <a href="https://github.com/PearlThoughts-Intern-DevOps/frappe-crm-devops-internship/pulls?q=is%3Apr+author%3AdasBulbul03" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Internship PRs</a>
+          </div>
+          <h3>Frappe CRM — AWS Blue-Green &amp; Observability</h3>
+          <ul class="clean">
+            <li>Provisioned Terraform ECS Fargate + CodeDeploy Blue-Green architecture and a 12-container Prometheus/Grafana/Loki monitoring stack on EC2 via SSM.</li>
+            <li>Built Python SHA-256 backup/restore CLI, container auto-recovery daemon, Ansible provisioning roles, and Trivy/Checkov security audit reports.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">CodeDeploy</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Loki</span><span class="tag">Ansible</span>
+          </div>
+        </div>
 
-          <!-- Phone Card -->
-          <a href="tel:7076492668" class="contact-item-card">
-            <div class="contact-item-icon">
-              <i class="fa-solid fa-phone"></i>
-            </div>
-            <div>
-              <div class="contact-item-label">Direct Line</div>
-              <div class="contact-item-value">+91 7076492668</div>
-            </div>
-          </a>
+        <div class="card">
+          <div class="card-top">
+            <span class="badge">Container Sandboxing</span>
+            <a href="https://github.com/dasBulbul03/SOVEREIGN-AI" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Repository</a>
+          </div>
+          <h3>SOVEREIGN-AI — Isolated Container Execution</h3>
+          <ul class="clean">
+            <li>Architected 4 isolated Docker Compose networks (<code>ingress_net</code>, <code>app_net</code>, <code>data_net</code>, <code>sandbox_control_net</code>) with read-only ingress rootfs.</li>
+            <li>Built a FastAPI Docker SDK runner enforcing <code>--network none</code> egress blocking, CPU/memory/PID/timeout caps, and non-root UID <code>65532</code>.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Docker SDK</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Qdrant</span><span class="tag">Ollama</span>
+          </div>
+        </div>
 
-          <!-- Location Card -->
-          <div class="contact-item-card">
-            <div class="contact-item-icon">
-              <i class="fa-solid fa-location-dot"></i>
-            </div>
-            <div>
-              <div class="contact-item-label">Location</div>
-              <div class="contact-item-value">Kolkata, West Bengal, India</div>
+        <div class="card">
+          <div class="card-top">
+            <span class="badge">Live Serverless Edge</span>
+            <div style="display:flex;gap:0.75rem;">
+              <a href="https://cloudnotes.dasbulbul215.workers.dev" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live App</a>
+              <a href="https://github.com/dasBulbul03/cloudnotes" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code</a>
             </div>
           </div>
-
-          <!-- GitHub Card -->
-          <a href="https://github.com/dasBulbul03" target="_blank" rel="noopener noreferrer" class="contact-item-card">
-            <div class="contact-item-icon">
-              <i class="fa-brands fa-github"></i>
-            </div>
-            <div>
-              <div class="contact-item-label">GitHub Profile</div>
-              <div class="contact-item-value">github.com/dasBulbul03</div>
-            </div>
-          </a>
-        </div>
-
-        <!-- Contact Message Form -->
-        <div class="contact-form-card">
-          <form id="contactForm">
-            <div class="form-group">
-              <label for="name" class="form-label">Your Name</label>
-              <input type="text" id="name" class="form-input" placeholder="e.g. Alex Henderson" required />
-            </div>
-
-            <div class="form-group">
-              <label for="email" class="form-label">Your Email</label>
-              <input type="email" id="email" class="form-input" placeholder="e.g. alex@company.com" required />
-            </div>
-
-            <div class="form-group">
-              <label for="subject" class="form-label">Subject</label>
-              <input type="text" id="subject" class="form-input" placeholder="Cloud Engineering / Opportunity / Collaboration" required />
-            </div>
-
-            <div class="form-group">
-              <label for="message" class="form-label">Message</label>
-              <textarea id="message" class="form-textarea" placeholder="Tell me about your team or project requirements..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-              <i class="fa-solid fa-paper-plane"></i> Send Message
-            </button>
-          </form>
+          <h3>CloudNotes — Cloudflare Workers &amp; D1 App</h3>
+          <ul class="clean">
+            <li>Deployed a live TypeScript/React SPA + Worker REST API backed by serverless D1 SQLite migrations, strict HTTP security headers, and automated GitHub Actions Wrangler CD.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Cloudflare Workers</span><span class="tag">D1 SQLite</span><span class="tag">TypeScript</span><span class="tag">GitHub Actions</span>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-copy">
-        &copy; 2026 Bulbul Das. Designed & built for high-performance cloud engineering.
+    <section id="skills">
+      <div class="sec-tag">Capabilities</div>
+      <h2>Technical Skills</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3><i class="fa-brands fa-aws" style="color:var(--cyan);"></i> Cloud Platforms</h3>
+          <p class="meta">AWS: EC2, ECS Fargate, CodeDeploy, ECR, ALB, VPC (Subnets, NAT, IGW, Security Groups), RDS (PostgreSQL/MariaDB), ElastiCache Redis, S3, IAM (OIDC), SSM, CloudWatch, AWS Budgets.<br/>Azure &amp; Edge: App Service, Azure PostgreSQL, Key Vault, Cloudflare Workers &amp; D1.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-code-branch" style="color:var(--cyan);"></i> IaC, Containers &amp; CI/CD</h3>
+          <p class="meta">Terraform (Modular Design, S3 Remote State, <code>tfsec</code>), Ansible (Roles, Jinja2, Vault), Docker, Docker Compose, Multi-Stage Non-Root Builds, Nginx, GitHub Actions, Trivy, Gitleaks, Checkov, <code>pip-audit</code>.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-chart-line" style="color:var(--cyan);"></i> Observability, OS &amp; Code</h3>
+          <p class="meta">Prometheus, Grafana, Loki, Promtail, cAdvisor, Exporters (Node/MySQL/Redis/Blackbox), Ubuntu Linux, Bash, Python (CLI, FastAPI, Docker SDK, <code>pytest</code>), Java (Spring Boot), TypeScript/Next.js, PostgreSQL, Redis.</p>
+        </div>
       </div>
+    </section>
 
-      <div class="footer-links">
-        <a href="https://github.com/dasBulbul03" target="_blank" rel="noopener noreferrer" class="footer-link">
-          <i class="fa-brands fa-github"></i> GitHub
-        </a>
-        <a href="mailto:dasbulbul215@gmail.com" class="footer-link">
-          <i class="fa-solid fa-envelope"></i> Email
-        </a>
-        <a href="#home" class="back-to-top" title="Back to top">
-          <i class="fa-solid fa-arrow-up"></i>
-        </a>
+    <section id="credentials">
+      <div class="sec-tag">Education &amp; Credentials</div>
+      <h2>Degrees, Certifications &amp; Training</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Academic Background</h3>
+          <ul class="clean">
+            <li><strong>Master of Computer Applications (MCA)</strong> — Siliguri Institute of Technology (2026 – 2028)</li>
+            <li><strong>Bachelor of Computer Applications (BCA)</strong> — Siliguri Institute of Technology (2022 – 2025)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Verified Credentials</h3>
+          <ul class="clean">
+            <li><span class="badge cert">Professional Certification</span> <strong>Oracle Certified Foundations Associate — Agentic AI</strong> (Oracle University, Valid Sep 2026 – Sep 2028)</li>
+            <li><span class="badge spec">Course Specialization</span> <strong>AWS Cloud Solutions Architect Specialization</strong> (AWS Technical Essentials, Architecting &amp; Building Solutions on AWS)</li>
+            <li><span class="badge train">Training Badge</span> <strong>AWS Knowledge: Amazon ECS - Training Badge</strong> — AWS Training &amp; Certification (<a href="https://credly.com/go/CpZaPCgX" target="_blank" rel="noopener noreferrer">Credly Verification</a>, Issued Oct 2026)</li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section id="contact">
+      <div class="sec-tag">Contact</div>
+      <h2>Get in Touch</h2>
+      <p class="lead">Siliguri / Kolkata, India • <a href="mailto:dasbulbul215@gmail.com">dasbulbul215@gmail.com</a> • +91 7076492668 • <a href="https://www.linkedin.com/in/bulbul-das-252029348/" target="_blank" rel="noopener noreferrer">LinkedIn</a> • <a href="https://github.com/dasBulbul03" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Bulbul Das &bull; Deployed on Cloudflare Workers &bull; Verified against live GitHub repositories</div>
   </footer>
 
-  <!-- Toast Notification element -->
-  <div class="toast" id="toast">
-    <i class="fa-solid fa-circle-check"></i>
-    <span id="toastMsg">Message prepared! Opening email client...</span>
-  </div>
-
-  <!-- ========================================================================
-       JAVASCRIPT INTERACTIONS & LOGIC
-       ======================================================================== -->
   <script>
-    // --- 1. NAVBAR SCROLL & ACTIVE LINK HIGHLIGHTING ---
-    const navbar = document.getElementById('navbar');
-    const sections = document.querySelectorAll('section, header');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 40) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-
-      // Highlight active nav item based on scroll position
-      let currentSection = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
-        const sectionHeight = section.offsetHeight;
-        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-          currentSection = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${currentSection}`) {
-          link.classList.add('active');
-        }
-      });
-    });
-
-    // --- 2. MOBILE MENU HAMBURGER TOGGLE ---
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('navLinks');
-
-    hamburger.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      const icon = hamburger.querySelector('i');
-      if (navMenu.classList.contains('open')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-xmark');
-      } else {
-        icon.classList.remove('fa-xmark');
-        icon.classList.add('fa-bars');
-      }
-    });
-
-    // Close menu when link is clicked
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        const icon = hamburger.querySelector('i');
-        if (icon) {
-          icon.classList.remove('fa-xmark');
-          icon.classList.add('fa-bars');
-        }
-      });
-    });
-
-    // --- 3. ANIMATED TYPING EFFECT IN HERO ---
-    const titles = [
-      "Cloud & DevOps Engineer",
-      "AWS Solutions Architect",
-      "Terraform & CI/CD Specialist",
-      "Docker & Kubernetes Enthusiast",
-      "Agentic AI & LLM Builder"
-    ];
-
-    let titleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    const typedTextEl = document.getElementById('typedText');
-
-    function typeEffect() {
-      const currentTitle = titles[titleIndex];
-
-      if (isDeleting) {
-        typedTextEl.textContent = currentTitle.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        typedTextEl.textContent = currentTitle.substring(0, charIndex + 1);
-        charIndex++;
-      }
-
-      let typingSpeed = isDeleting ? 40 : 80;
-
-      if (!isDeleting && charIndex === currentTitle.length) {
-        typingSpeed = 1800; // Pause at end of word
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        titleIndex = (titleIndex + 1) % titles.length;
-        typingSpeed = 400; // Pause before typing next word
-      }
-
-      setTimeout(typeEffect, typingSpeed);
-    }
-    document.addEventListener('DOMContentLoaded', typeEffect);
-
-    // --- 4. CONTACT FORM SUBMISSION ---
-    const contactForm = document.getElementById('contactForm');
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toastMsg');
-
-    function showToast(message) {
-      toastMsg.textContent = message;
-      toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 4000);
-    }
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const subject = document.getElementById('subject').value;
-      const message = document.getElementById('message').value;
-
-      // Construct mailto link
-      const mailtoUrl = `mailto:dasbulbul215@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("From: " + name + " (" + email + ")\n\n" + message)}`;
-      
-      showToast("Redirecting to email client...");
-      setTimeout(() => {
-        window.location.href = mailtoUrl;
-      }, 800);
-    });
-
-    // --- 5. INTERACTIVE DEV OPS TERMINAL SHELL ---
     const cliInput = document.getElementById('cliInput');
     const cliOutput = document.getElementById('cliOutput');
-    const cliScreen = document.getElementById('cliScreen');
-
     const commands = {
-      help: () => `
-<span style="color: var(--accent-cyan);">Available commands:</span>
-  <span style="color: #10b981;">whoami</span>      - Overview of Bulbul Das
-  <span style="color: #10b981;">skills</span>      - Technical skills breakdown
-  <span style="color: #10b981;">projects</span>    - List featured cloud & AI projects
-  <span style="color: #10b981;">cert</span>        - Certification details
-  <span style="color: #10b981;">contact</span>     - Reach out via email or phone
-  <span style="color: #10b981;">github</span>      - Open GitHub profile in new tab
-  <span style="color: #10b981;">clear</span>       - Clear terminal output
-`,
-      whoami: () => `
-<span style="color: #00d4ff; font-weight: bold;">Bulbul Das</span>
-Role: Cloud & DevOps Engineer | MCA Candidate
-Location: Kolkata, West Bengal, India
-Specialization: AWS Architectures, Docker, CI/CD, Terraform, Agentic AI Systems.
-Current Focus: Building ELSA (Local AI Agent) & Scalable Cloud Deployments.
-`,
-      skills: () => `
-<span style="color: #00d4ff; font-weight: bold;">Core Technical Stack:</span>
-• Cloud: AWS (EC2, S3, Lambda, IAM, CloudWatch, API Gateway)
-• DevOps & CI/CD: GitHub Actions, Docker, Docker Hub, Nginx, Linux, SSH
-• IaC: Terraform, Docker Compose, Kubernetes fundamentals
-• Backend: Java, Spring Boot, Python, REST APIs
-• Databases: MySQL, PostgreSQL, SQLite
-• AI & Agents: Ollama, Qdrant, RAG, Prompt Engineering, Docker Sandboxes
-`,
-      projects: () => `
-<span style="color: #00d4ff; font-weight: bold;">Featured Engineering Projects:</span>
-1. <a href="https://github.com/dasBulbul03/SOVEREIGN-AI" target="_blank" style="color: #00d4ff;">SOVEREIGN-AI</a> - Secure local-first agentic workbench with isolated Docker execution.
-2. <a href="https://github.com/dasBulbul03/task-manager-devops" target="_blank" style="color: #00d4ff;">Task Manager CI/CD</a> - Multi-container Spring Boot & React deployed on AWS EC2.
-3. <a href="https://github.com/dasBulbul03/Profile" target="_blank" style="color: #00d4ff;">Serverless Resume Analyzer</a> - Event-driven AWS Lambda + S3 + Terraform setup.
-4. <a href="https://github.com/dasBulbul03/Profile" target="_blank" style="color: #00d4ff;">Portfolio Platform</a> - Containerized Nginx deployment on AWS EC2.
-`,
-      cert: () => `
-<span style="color: #f59e0b; font-weight: bold;">AWS Cloud Solutions Architect</span>
-Status: Verified Professional Certificate
-Covers: AWS Cloud Technical Essentials, Architecting Solutions on AWS, Building Solutions on AWS.
-`,
-      contact: () => `
-<span style="color: #10b981; font-weight: bold;">Direct Contact Info:</span>
-• Email: <a href="mailto:dasbulbul215@gmail.com" style="color: #00d4ff;">dasbulbul215@gmail.com</a>
-• Phone: +91 7076492668
-• GitHub: <a href="https://github.com/dasBulbul03" target="_blank" style="color: #00d4ff;">https://github.com/dasBulbul03</a>
-`,
-      github: () => {
-        window.open('https://github.com/dasBulbul03', '_blank');
-        return 'Opening https://github.com/dasBulbul03...';
-      },
-      clear: () => {
-        cliOutput.innerHTML = '';
-        return null;
-      }
+      help: () => 'Commands: whoami | experience | projects | certs | contact | clear',
+      whoami: () => 'Bulbul Das — Junior DevOps & AWS Cloud Engineer (MCA 2026–2028, Siliguri Institute of Technology)',
+      experience: () => 'PearlThoughts (DevOps Intern, Nov 2026–Present) | Zetheta Algorithms (DevOps Intern, Nov 2026) | Digital Piloto (Project Coordinator, Dec 2025–Mar 2026)',
+      projects: () => '1) Multi-Cloud DR (failover-app)  2) CampusShield (AWS ECS + OIDC)  3) Frappe CRM Observability & Blue-Green  4) SOVEREIGN-AI Sandbox  5) CloudNotes (Cloudflare Workers/D1)',
+      certs: () => 'Certification: Oracle Foundations Associate (Agentic AI) | Specialization: AWS Cloud Solutions Architect | Training Badge: AWS Knowledge: Amazon ECS (credly.com/go/CpZaPCgX)',
+      contact: () => 'dasbulbul215@gmail.com | +91 7076492668 | github.com/dasBulbul03 | linkedin.com/in/bulbul-das-252029348',
+      clear: () => { cliOutput.innerHTML = ''; return null; }
     };
-
-    function executeCommand(cmdStr) {
-      const cleanCmd = cmdStr.trim().toLowerCase();
-      if (!cleanCmd) return;
-
-      const cmdEcho = document.createElement('div');
-      cmdEcho.innerHTML = `<span style="color: #10b981; font-weight: bold;">guest@bulbul:~$</span> <span style="color: #fff;">${escapeHtml(cmdStr)}</span>`;
-      cliOutput.appendChild(cmdEcho);
-
-      if (commands[cleanCmd]) {
-        const result = commands[cleanCmd]();
-        if (result !== null) {
-          const resDiv = document.createElement('div');
-          resDiv.style.marginBottom = '0.85rem';
-          resDiv.innerHTML = result;
-          cliOutput.appendChild(resDiv);
-        }
-      } else {
-        const errorDiv = document.createElement('div');
-        errorDiv.style.marginBottom = '0.85rem';
-        errorDiv.style.color = '#ef4444';
-        errorDiv.textContent = `zsh: command not found: ${cleanCmd}. Type 'help' for available commands.`;
-        cliOutput.appendChild(errorDiv);
-      }
-
-      cliScreen.scrollTop = cliScreen.scrollHeight;
-    }
-
-    function runCLICommand(cmdName) {
-      cliInput.value = cmdName;
-      executeCommand(cmdName);
-      cliInput.value = '';
-    }
-
     cliInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        executeCommand(cliInput.value);
-        cliInput.value = '';
+      if (e.key !== 'Enter') return;
+      const raw = cliInput.value.trim();
+      cliInput.value = '';
+      if (!raw) return;
+      const echo = document.createElement('div');
+      echo.innerHTML = '<span style="color:#10b981;">$</span> ' + raw.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+      cliOutput.appendChild(echo);
+      const fn = commands[raw.toLowerCase()];
+      const out = fn ? fn() : 'Unknown command. Type "help".';
+      if (out !== null) {
+        const res = document.createElement('div');
+        res.style.marginBottom = '0.55rem';
+        res.style.color = fn ? '#93c5fd' : '#f87171';
+        res.textContent = out;
+        cliOutput.appendChild(res);
       }
+      cliOutput.scrollTop = cliOutput.scrollHeight;
     });
-
-    function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
   </script>
 </body>
 </html>

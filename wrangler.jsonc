@@ -1,0 +1,13 @@
+{
+  "name": "bulbul-das-portfolio",
+  "main": "src/worker.js",
+  "compatibility_date": "2024-11-01",
+  "workers_dev": true,
+  "build": {
+    "command": "mkdir -p dist && cp index.html dist/index.html"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+}
